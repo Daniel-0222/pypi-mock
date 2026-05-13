@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+
+{% block content %}
+<div class="content-page">
+  <h1>PyPI Statistics</h1>
+  <div class="stats-grid">
+    <div class="stat-card"><h2>{{ "{:,}".format(data.total_packages) }}</h2><p>Total Packages</p></div>
+    <div class="stat-card"><h2>{{ "{:,}".format(data.total_releases) }}</h2><p>Total Releases</p></div>
+    <div class="stat-card"><h2>{{ "{:,}".format(data.total_files) }}</h2><p>Total Files</p></div>
+    <div class="stat-card"><h2>{{ "{:,}".format(data.total_users) }}</h2><p>Total Users</p></div>
+  </div>
+</div>
+{% endblock %}

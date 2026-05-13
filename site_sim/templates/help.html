@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Help{% endblock %}
+
+{% block content %}
+<div class="content-page">
+  <h1>Frequently Asked Questions</h1>
+
+  <h2>What is PyPI?</h2>
+  <p>PyPI is the default package index for the Python community. It is open to all Python developers to consume and distribute their distributions.</p>
+
+  <h2>How do I install a package from PyPI?</h2>
+  <p>To install a package from PyPI, you can use <code>pip</code>:</p>
+  <pre><code>pip install package-name</code></pre>
+
+  <h2>How do I create an account?</h2>
+  <p>Visit the <a href="/account/register/">registration page</a> to create an account. You'll need to provide a valid email address and choose a username.</p>
+
+  <h2>How do I upload a package?</h2>
+  <p>To upload a package, you'll need to use <code>twine</code>. First, build your distribution, then upload it:</p>
+  <pre><code>python -m build
+twine upload dist/*</code></pre>
+
+  <h2>How do I search for packages?</h2>
+  <p>You can search for packages using the search bar at the top of any page, or by browsing <a href="/classifiers/">classifiers</a>.</p>
+
+  <h2>What are classifiers?</h2>
+  <p>Classifiers are used to categorize packages. They describe who the package is for, what systems it can run on, and how mature it is. View the full list on the <a href="/classifiers/">classifiers page</a>.</p>
+
+  <h2>How do I report a security issue?</h2>
+  <p>If you've found a security vulnerability in PyPI itself, please report it via email to security@pypi.org.</p>
+</div>
+{% endblock %}

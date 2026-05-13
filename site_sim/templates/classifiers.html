@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Classifiers{% endblock %}
+
+{% block content %}
+<div class="content-page">
+  <h1>Classifiers</h1>
+  <p>Each project's maintainers provide PyPI with a list of "Trove classifiers" to categorize each release, describing who it's for, what systems it can run on, and how mature it is.</p>
+  <p>These standardized classifiers can then be used by community members to find projects based on their desired criteria.</p>
+
+  <h2>List of classifiers</h2>
+  <ul class="classifier-list">
+    {% for cl in classifiers %}
+    <li>
+      <a href="/search/?c={{ cl.classifier | urlencode }}">{{ cl.classifier }}</a>
+      <button class="btn btn--sm copy-btn" onclick="navigator.clipboard.writeText('{{ cl.classifier }}')">Copy</button>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

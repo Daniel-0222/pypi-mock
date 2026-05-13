@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.name or profile_user.username }}{% endblock %}
+
+{% block content %}
+<div class="content-page">
+  <h1>{{ profile_user.name or profile_user.username }}</h1>
+  <p class="small-text">Username: {{ profile_user.username }} &middot; Member since {{ profile_user.created_at.strftime('%Y-%m-%d') if profile_user.created_at else 'N/A' }}</p>
+
+  <h2>Projects</h2>
+  {% if packages %}
+  <div class="user-packages">
+    {% for pkg in packages %}
+    <a href="/project/{{ pkg.name }}/" class="package-snippet">
+      <div class="package-snippet__info">
+        <h3>{{ pkg.name }} <span class="version">{{ pkg.version }}</span></h3>
+        <p>{{ pkg.summary }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No projects yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

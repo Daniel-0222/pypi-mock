@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Your projects{% endblock %}
+
+{% block content %}
+<div class="content-page">
+  <h1>Your projects</h1>
+  {% if packages %}
+  <div class="user-packages">
+    {% for pkg in packages %}
+    <a href="/project/{{ pkg.name }}/" class="package-snippet">
+      <div class="package-snippet__info">
+        <h3>{{ pkg.name }} <span class="version">{{ pkg.version }}</span></h3>
+        <p>{{ pkg.summary }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>You don't have any projects yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

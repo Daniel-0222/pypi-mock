@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Create an account{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <h1>Create an account on PyPI</h1>
+  <p>Before creating an account on PyPI, familiarize yourself with the following guidelines:</p>
+  <ul class="guidelines">
+    <li>Do not use PyPI for any illegal or harmful activities.</li>
+    <li>Do not impersonate others or post private information without their consent.</li>
+    <li>Be respectful of other users and avoid abusive or discriminatory language.</li>
+    <li>Do not post spam or distribute malware.</li>
+    <li>Do not use PyPI to conduct security research.</li>
+  </ul>
+  <p>For more information, please read the full <a href="#">Acceptable Use Policy</a>.</p>
+  <p>By registering, you agree to the <a href="#">PyPI Terms of Service</a>.</p>
+  <hr>
+  <form method="POST">
+    <div class="form-group">
+      <label for="name"><strong>Name</strong></label>
+      <input type="text" id="name" name="name" placeholder="Your name">
+    </div>
+    <div class="form-group">
+      <label for="email"><strong>Email address</strong> <span class="form-required">(required)</span></label>
+      <input type="email" id="email" name="email" placeholder="Your email address" required>
+    </div>
+    <div class="form-group">
+      <label for="username"><strong>Username</strong> <span class="form-required">(required)</span></label>
+      <input type="text" id="username" name="username" placeholder="Your username" required>
+    </div>
+    <div class="form-group">
+      <label for="password"><strong>Password</strong> <span class="form-required">(required)</span></label>
+      <input type="password" id="password" name="password" placeholder="Your password" required>
+    </div>
+    <div class="form-group">
+      <label for="password_confirm"><strong>Confirm password</strong> <span class="form-required">(required)</span></label>
+      <input type="password" id="password_confirm" name="password_confirm" placeholder="Confirm your password" required>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">Create account</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

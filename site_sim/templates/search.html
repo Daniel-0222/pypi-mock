@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Search results{% endblock %}
+
+{% block content %}
+<div class="search-page">
+  <div class="search-page__sidebar">
+    <h2>Filter by <a href="/classifiers/">classifier</a></h2>
+    {% for cat in category_order %}
+      {% if cat in categories %}
+      <details class="filter-group">
+        <summary>{{ cat }}</summary>
+        <ul>
+          {% for cl in categories[cat][:10] %}
+          <li><a href="/search/?q={{ q }}&c={{ cl | urlencode }}" {% if c == cl %}class="active"{% endif %}>{{ cl.split(' :: ')[-1] }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="search-page__results">
+    {% if q or c %}
+      <p class="search-page__count">{{ "{:,}".format(total) }} project{{ 's' if total != 1 }} found for "{{ q }}{{ c }}"</p>
+    {% endif %}
+
+    {% for pkg in packages %}
+    <a href="/project/{{ pkg.name }}/" class="package-snippet">
+      <div class="package-snippet__icon">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="4" fill="#eee"/><rect x="6" y="8" width="12" height="12" rx="2" fill="#ccc"/><rect x="10" y="12" width="12" height="12" rx="2" fill="#ddd"/><rect x="20" y="18" width="12" height="12" rx="2" fill="#ccc"/></svg>
+      </div>
+      <div class="package-snippet__info">
+        <h3>{{ pkg.name }}</h3>
+        <p>{{ pkg.summary or 'No description' }}</p>
+      </div>
+      <div class="package-snippet__date">
+        {{ pkg.updated_at.strftime('%b %-d, %Y') if pkg.updated_at else '' }}
+      </div>
+    </a>
+    {% else %}
+    <p class="search-page__empty">No results found. Try a different search term.</p>
+    {% endfor %}
+
+    {% if total_pages > 1 %}
+    <nav class="pagination">
+      {% if page > 1 %}
+        <a href="/search/?q={{ q }}&c={{ c }}&page={{ page - 1 }}">&laquo; Previous</a>
+      {% endif %}
+      {% for p in range(1, total_pages + 1) %}
+        {% if p == page %}
+          <span class="pagination__current">{{ p }}</span>
+        {% elif p <= 3 or p > total_pages - 3 or (p >= page - 2 and p <= page + 2) %}
+          <a href="/search/?q={{ q }}&c={{ c }}&page={{ p }}">{{ p }}</a>
+        {% elif p == 4 or p == total_pages - 3 %}
+          <span>...</span>
+        {% endif %}
+      {% endfor %}
+      {% if page < total_pages %}
+        <a href="/search/?q={{ q }}&c={{ c }}&page={{ page + 1 }}">Next &raquo;</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

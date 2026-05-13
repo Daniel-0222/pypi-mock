@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}{{ pkg.name }}{% endblock %}
+
+{% block content %}
+<!-- Package Header -->
+<div class="package-header">
+  <div class="package-header__content">
+    <h1>{{ pkg.name }} {{ pkg.version }}</h1>
+    <div class="package-header__pip">
+      <code>pip install {{ pkg.name }}</code>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('pip install {{ pkg.name }}')">&#x1f4cb;</button>
+    </div>
+    <div class="package-header__meta">
+      <span class="badge badge--latest">&#x2714; Latest version</span>
+      <span class="package-header__date">Released: {{ latest_release.upload_time.strftime('%b %-d, %Y') if latest_release else 'N/A' }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Package Summary -->
+<div class="package-summary">
+  <p>{{ pkg.summary }}</p>
+</div>
+
+<!-- Package Body -->
+<div class="package-body">
+  <!-- Left Sidebar -->
+  <div class="package-body__sidebar">
+    <h3>Navigation</h3>
+    <nav class="package-nav">
+      <a href="#description" class="package-nav__item package-nav__item--active" onclick="showTab('description', this)">
+        <span class="package-nav__icon">&#x2630;</span> Project description
+      </a>
+      <a href="#history" class="package-nav__item" onclick="showTab('history', this)">
+        <span class="package-nav__icon">&#x1f504;</span> Release history
+      </a>
+      <a href="#files" class="package-nav__item" onclick="showTab('files', this)">
+        <span class="package-nav__icon">&#x2b07;</span> Download files
+      </a>
+    </nav>
+
+    <hr>
+
+    <div class="sidebar-section">
+      <h3>Verified details &#x2705;</h3>
+      <p class="small-text">These details have been <a href="#">verified by PyPI</a></p>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Project links</h3>
+      <ul class="sidebar-links">
+        {% if pkg.source_url %}<li><a href="{{ pkg.source_url }}">Source</a></li>{% endif %}
+        {% if pkg.documentation_url %}<li><a href="{{ pkg.documentation_url }}">Documentation</a></li>{% endif %}
+        {% if pkg.homepage_url %}<li><a href="{{ pkg.homepage_url }}">Homepage</a></li>{% endif %}
+      </ul>
+    </div>
+
+    {% if owners %}
+    <div class="sidebar-section">
+      <h3>Owner</h3>
+      <ul class="sidebar-links">
+        {% for owner in owners %}
+        <li><a href="/user/{{ owner.username }}/">{{ owner.username }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if pkg.stars > 0 %}
+    <div class="sidebar-section">
+      <h3>GitHub Statistics</h3>
+      <ul class="sidebar-stats">
+        <li>&#x2B50; Stars: <strong>{{ "{:,}".format(pkg.stars) }}</strong></li>
+        <li>&#x1F534; Forks: <strong>{{ "{:,}".format(pkg.forks) }}</strong></li>
+        <li>Open issues: <strong>{{ pkg.open_issues }}</strong></li>
+        <li>Open PRs: <strong>{{ pkg.open_prs }}</strong></li>
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="sidebar-section">
+      <h3>Meta</h3>
+      <ul class="sidebar-meta">
+        <li><strong>License:</strong> {{ pkg.license or 'N/A' }}</li>
+        <li><strong>Maintainer:</strong> {{ pkg.author or 'N/A' }}</li>
+        <li><strong>Requires:</strong> Python {{ pkg.requires_python or 'N/A' }}</li>
+        {% if pkg.provides_extra %}
+        <li><strong>Provides-Extra:</strong> {{ pkg.provides_extra }}</li>
+        {% endif %}
+      </ul>
+    </div>
+
+    {% if classifier_groups %}
+    <div class="sidebar-section">
+      <h3>Classifiers</h3>
+      {% for cat, items in classifier_groups.items() %}
+      <div class="classifier-group">
+        <strong>{{ cat }}</strong>
+        <ul>
+          {% for item in items %}
+          <li><a href="/search/?c={{ item.full | urlencode }}">{{ item.value }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Main Content Tabs -->
+  <div class="package-body__main">
+    <!-- Description Tab -->
+    <div id="tab-description" class="package-tab package-tab--active">
+      <h2>Project description</h2>
+      <div class="project-description">
+        {{ pkg.description | replace('\n', '<br>') | safe if pkg.description else '<p>No description provided.</p>' }}
+      </div>
+    </div>
+
+    <!-- Release History Tab -->
+    <div id="tab-history" class="package-tab" style="display:none">
+      <h2>Release history</h2>
+      <div class="release-list">
+        {% for rel in releases %}
+        <a href="/project/{{ pkg.name }}/{{ rel.version }}/" class="release-item {% if rel.version == pkg.version %}release-item--current{% endif %}">
+          <span class="release-item__version">
+            {{ rel.version }}
+            {% if rel.is_prerelease %}<span class="badge badge--pre">pre-release</span>{% endif %}
+            {% if rel.version == pkg.version %}<span class="badge badge--current">This version</span>{% endif %}
+          </span>
+          <span class="release-item__date">{{ rel.upload_time.strftime('%Y-%m-%d %H:%M:%S') }} (+00:00)</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Download Files Tab -->
+    <div id="tab-files" class="package-tab" style="display:none">
+      <h2>Download files</h2>
+      <p>Download the file for your platform. If you're not sure which to choose, learn more about <a href="#">installing packages</a>.</p>
+
+      {% set sdist_files = files | selectattr('filetype', 'equalto', 'sdist') | list %}
+      {% set wheel_files = files | selectattr('filetype', 'equalto', 'bdist_wheel') | list %}
+
+      {% if sdist_files %}
+      <h3>Source Distribution</h3>
+      {% for f in sdist_files %}
+      <div class="file-row">
+        <span class="file-row__icon">&#x1F4C4;</span>
+        <div class="file-row__info">
+          <a href="#">{{ f.filename }}</a>
+          <span class="file-row__size">({{ "%.1f" | format(f.size / 1024) }} kB)</span>
+          <div class="file-row__meta">Uploaded {{ f.upload_time.strftime('%b %-d, %Y') }} <span class="badge badge--sm">Source</span></div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      {% if wheel_files %}
+      <h3>Built Distribution</h3>
+      {% for f in wheel_files %}
+      <div class="file-row">
+        <span class="file-row__icon">&#x1F4C4;</span>
+        <div class="file-row__info">
+          <a href="#">{{ f.filename }}</a>
+          <span class="file-row__size">({{ "%.1f" | format(f.size / 1024) }} kB)</span>
+          <div class="file-row__meta">Uploaded {{ f.upload_time.strftime('%b %-d, %Y') }} <span class="badge badge--sm">Python 3</span></div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(name, el) {
+  document.querySelectorAll('.package-tab').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.package-nav__item').forEach(a => a.classList.remove('package-nav__item--active'));
+  document.getElementById('tab-' + name).style.display = 'block';
+  if (el) el.classList.add('package-nav__item--active');
+}
+</script>
+{% endblock %}

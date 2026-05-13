@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}PyPI{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__content">
+    <h1>Find, install and publish Python packages<br>with the Python Package Index</h1>
+    <form class="hero__search" action="/search/" method="GET">
+      <input type="text" name="q" placeholder="Type '/' to search projects" autofocus>
+      <button type="submit"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg></button>
+    </form>
+    <p class="hero__browse">Or <a href="/classifiers/">browse projects</a></p>
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div class="stats-bar__content">
+    <div class="stat"><strong>{{ "{:,}".format(stats.projects) }}</strong> projects</div>
+    <div class="stat"><strong>{{ "{:,}".format(stats.releases) }}</strong> releases</div>
+    <div class="stat"><strong>{{ "{:,}".format(stats.files) }}</strong> files</div>
+    <div class="stat"><strong>{{ "{:,}".format(stats.users) }}</strong> users</div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="about-section__content">
+    <div class="about-section__logo">
+      <svg width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="8" fill="#f0d04b"/><rect x="12" y="18" width="42" height="42" rx="4" fill="#3775a9"/><rect x="30" y="36" width="42" height="42" rx="4" fill="#ffd43b"/><rect x="66" y="60" width="42" height="42" rx="4" fill="#3775a9"/></svg>
+    </div>
+    <div class="about-section__text">
+      <h2>The Python Package Index (PyPI) is a repository of software for the Python programming language.</h2>
+      <p>PyPI helps you find and install software developed and shared by the Python community. <a href="/help/">Learn about installing packages</a>.</p>
+      <p>Package authors use PyPI to distribute their software. <a href="/help/">Learn how to package your Python code for PyPI</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
